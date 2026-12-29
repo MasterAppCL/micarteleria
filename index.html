@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cartelería masiva para tu negocio | micarteleria.cl</title>
+  <meta name="description" content="Cartelería masiva para pymes, comercios, cadenas y empresas: programamos todos tus carteles de una vez, listos para imprimir en tus hojas. Planes mensuales desde $1.000 por usuario.">
+  <link rel="canonical" href="https://micarteleria.cl/">
+  <style>
+    /* Paleta verificada (contraste WCAG AA en todos los pares de texto)
+       azul profundo  #0f2a4a  -> encabezados, header, footer      (14.5:1 con blanco)
+       naranjo        #c2410c  -> botones y acentos                 (5.2:1 con blanco)
+       fondo          #f5f7fb  -> secciones alternas                (13.5:1 con azul)
+       gris texto     #4a5563  -> textos secundarios                (7.1:1 sobre fondo)
+       texto          #1b1f24  -> cuerpo                            (16.6:1 con blanco) */
+    :root {
+      --azul: #0f2a4a;
+      --azul-2: #1f4a7a;
+      --naranjo: #c2410c;
+      --naranjo-claro: #fde9dc;
+      --gris: #4a5563;
+      --fondo: #f5f7fb;
+      --blanco: #ffffff;
+      --texto: #1b1f24;
+      --borde: #e2e7ef;
+      --sombra: 0 10px 30px -12px rgba(15, 42, 74, .25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      color: var(--texto);
+      background: var(--blanco);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; }
+    .contenedor { max-width: 1080px; margin: 0 auto; padding: 0 1.25rem; }
+
+    /* Header */
+    header {
+      background: var(--azul);
+      color: var(--blanco);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header .contenedor {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: .9rem;
+      padding-bottom: .9rem;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo { font-weight: 800; font-size: 1.2rem; letter-spacing: .2px; text-decoration: none; }
+    .logo span { color: #ffb38a; }
+    header nav a {
+      color: var(--blanco);
+      text-decoration: none;
+      margin-left: 1.25rem;
+      font-size: .95rem;
+      opacity: .9;
+    }
+    header nav a:hover { opacity: 1; text-decoration: underline; }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(circle at 85% 20%, rgba(194, 65, 12, .35), transparent 45%),
+        linear-gradient(135deg, var(--azul) 0%, var(--azul-2) 100%);
+      color: var(--blanco);
+      padding: 5rem 0 5.5rem;
+    }
+    .hero .contenedor { text-align: center; }
+    .etiqueta {
+      display: inline-block;
+      background: rgba(255, 255, 255, .12);
+      border: 1px solid rgba(255, 255, 255, .25);
+      padding: .35rem .9rem;
+      border-radius: 999px;
+      font-size: .85rem;
+      margin-bottom: 1.25rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 4.6vw, 3.1rem);
+      line-height: 1.15;
+      letter-spacing: -.5px;
+      max-width: 820px;
+      margin: 0 auto 1.1rem;
+    }
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 2rem;
+      font-size: 1.12rem;
+      opacity: .92;
+    }
+    .botones { display: flex; gap: .75rem; justify-content: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-block;
+      padding: .9rem 1.6rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    button.btn { border: 0; cursor: pointer; font-family: inherit; font-size: 1rem; width: 100%; }
+    .btn-primario { background: var(--naranjo); color: var(--blanco); }
+    .btn-secundario {
+      background: transparent;
+      color: var(--blanco);
+      border: 1.5px solid rgba(255, 255, 255, .6);
+    }
+
+    /* Secciones */
+    section { padding: 4.5rem 0; }
+    section.alt { background: var(--fondo); }
+    .encabezado-seccion { text-align: center; margin-bottom: 2.75rem; }
+    .kicker {
+      color: var(--naranjo);
+      font-weight: 700;
+      font-size: .85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: .5rem;
+    }
+    h2 {
+      color: var(--azul);
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      letter-spacing: -.3px;
+      margin-bottom: .6rem;
+    }
+    .subtitulo { color: var(--gris); max-width: 620px; margin: 0 auto; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.25rem;
+    }
+    .tarjeta {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 14px;
+      padding: 1.75rem;
+      box-shadow: var(--sombra);
+      transition: transform .2s ease;
+    }
+    .tarjeta:hover { transform: translateY(-4px); }
+    .icono {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--naranjo-claro);
+      color: var(--naranjo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+    }
+    .tarjeta h3 { color: var(--azul); margin-bottom: .45rem; font-size: 1.15rem; }
+    .tarjeta p { color: var(--gris); font-size: .98rem; }
+
+    /* Pasos */
+    .paso-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      background: var(--azul);
+      color: var(--blanco);
+      font-weight: 800;
+      margin-bottom: .85rem;
+    }
+
+    /* Planes */
+    .planes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      align-items: stretch;
+    }
+    .plan {
+      background: var(--blanco);
+      border: 1px solid var(--borde);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .plan.destacado {
+      border: 2px solid var(--naranjo);
+      box-shadow: 0 18px 40px -16px rgba(194, 65, 12, .35);
+    }
+    .plan .etiqueta-popular {
+      position: absolute;
+      top: -13px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--naranjo);
+      color: var(--blanco);
+      font-size: .78rem;
+      font-weight: 700;
+      padding: .3rem .9rem;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .plan h3 { color: var(--azul); font-size: 1.25rem; }
+    .plan .descripcion { color: var(--gris); font-size: .95rem; margin: .35rem 0 1.25rem; }
+    .precio { margin-bottom: 1.25rem; }
+    .precio .desde { color: var(--gris); font-size: .9rem; display: block; }
+    .precio .monto { font-size: 2.3rem; font-weight: 800; color: var(--azul); letter-spacing: -1px; }
+    .precio .unidad { color: var(--gris); font-size: .95rem; }
+    .plan ul { list-style: none; margin-bottom: 1.75rem; flex-grow: 1; }
+    .plan li {
+      padding: .45rem 0 .45rem 1.6rem;
+      position: relative;
+      color: var(--texto);
+      font-size: .97rem;
+    }
+    .plan li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--naranjo);
+      font-weight: 800;
+    }
+    .plan .btn { text-align: center; }
+    .plan .btn-primario { background: var(--naranjo); }
+    .plan .btn-contorno {
+      border: 1.5px solid var(--azul);
+      color: var(--azul);
+      background: transparent;
+    }
+    .nota-precios {
+      text-align: center;
+      color: var(--gris);
+      font-size: .9rem;
+      margin-top: 2rem;
+    }
+
+    /* Contacto */
+    .contacto-caja {
+      background: var(--azul);
+      color: var(--blanco);
+      border-radius: 18px;
+      padding: 3rem 2rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.5rem;
+    }
+    .contacto-caja h2 { color: var(--blanco); }
+    .contacto-caja .subtitulo { color: rgba(255,255,255,.85); margin: 0 0 .5rem; text-align: left; }
+    .dato { background: rgba(255,255,255,.08); border-radius: 12px; padding: 1.1rem 1.25rem; }
+    .dato small { display: block; opacity: .75; font-size: .8rem; text-transform: uppercase; letter-spacing: .8px; }
+    .dato strong { font-size: 1.02rem; }
+
+    footer {
+      background: #0a1f36;
+      color: rgba(255,255,255,.8);
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .9rem;
+    }
+
+    /* Muestras de formatos (ilustración propia) */
+    .muestras {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 2rem 1.5rem;
+      justify-items: center;
+    }
+    .muestra { display: flex; flex-direction: column; align-items: center; gap: .9rem; width: 100%; }
+    .rotulo { font-size: .9rem; color: var(--gris); font-weight: 600; }
+    .cartel {
+      width: 100%;
+      max-width: 240px;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 1.25rem;
+    }
+    .cartel-oferta { background: var(--naranjo); color: var(--blanco); }
+    .cartel-oferta .etiqueta-oferta {
+      background: var(--blanco);
+      color: var(--naranjo);
+      font-weight: 800;
+      padding: .3rem .85rem;
+      border-radius: 999px;
+      font-size: .8rem;
+      letter-spacing: 1px;
+    }
+    .cartel-oferta .prod { font-size: 1.05rem; font-weight: 600; margin: .9rem 0 .3rem; }
+    .cartel-oferta .antes { text-decoration: line-through; opacity: .85; font-size: .95rem; }
+    .cartel-oferta .ahora { font-size: 2.6rem; font-weight: 800; letter-spacing: -1px; line-height: 1.1; }
+    .cartel-precio { background: var(--blanco); color: var(--azul); border: 3px solid var(--azul); }
+    .cartel-precio .prod { font-size: 1rem; font-weight: 600; color: var(--gris); }
+    .cartel-precio .monto { font-size: 3rem; font-weight: 800; letter-spacing: -1px; }
+    .cartel-talker {
+      background: var(--naranjo-claro);
+      color: var(--azul);
+      aspect-ratio: 4 / 3;
+      border: 2px dashed var(--naranjo);
+    }
+    .cartel-talker .titulo { font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--naranjo); }
+    .cartel-talker .monto { font-size: 2.2rem; font-weight: 800; }
+    .cartel-vitrina { background: var(--azul); color: var(--blanco); }
+    .cartel-vitrina .gran { font-size: 1.6rem; font-weight: 800; line-height: 1.1; }
+    .cartel-vitrina .porc { font-size: 3.4rem; font-weight: 800; color: #ffb38a; line-height: 1; margin-top: .5rem; }
+
+    /* Ingreso con Google */
+    #zona-login { display: flex; align-items: center; }
+    #zona-login .saludo { color: var(--blanco); font-weight: 600; font-size: .95rem; }
+
+    @media (max-width: 640px) {
+      header nav a { margin-left: .8rem; font-size: .88rem; }
+      .hero { padding: 3.5rem 0 4rem; }
+      section { padding: 3.25rem 0; }
+      .contacto-caja { padding: 2.25rem 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="contenedor">
+      <a class="logo" href="#inicio">micarteleria<span>.cl</span></a>
+      <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#clientes">Para quién</a>
+        <a href="#planes">Planes</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <div id="zona-login">
+        <div id="g_id_onload"
+             data-client_id="TU_CLIENT_ID.apps.googleusercontent.com"
+             data-callback="manejarCredencial"
+             data-auto_prompt="false"></div>
+        <div class="g_id_signin"
+             data-type="standard"
+             data-size="medium"
+             data-theme="filled_blue"
+             data-text="signin_with"
+             data-shape="pill"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="inicio">
+    <div class="contenedor">
+      <span class="etiqueta">Profesionalizamos tu negocio a tu medida</span>
+      <h1>Toda la cartelería de tu negocio, programada de forma masiva y lista para imprimir</h1>
+      <p>Tú eliges el formato. Nosotros programamos todos tus carteles de una vez y tú los imprimes en tus hojas. Deja de hacerlos a mano, uno por uno.</p>
+      <div class="botones">
+        <a class="btn btn-primario" href="#contacto">Pide tu cotización</a>
+        <a class="btn btn-secundario" href="#planes">Ver planes</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <div class="kicker">El próximo nivel</div>
+        <h2>Muchos negocios siguen con la cartelería escrita a mano</h2>
+        <p class="subtitulo">Avanza al próximo nivel con micarteleria.cl y lleva la imagen de tu local a otro estándar.</p>
+        <div style="margin-top: 1.75rem;">
+          <a class="btn btn-primario" href="#contacto">Avanza con nosotros</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <div class="kicker">Servicios</div>
+        <h2>Cartelería masiva, a nivel profesional</h2>
+        <p class="subtitulo">Automatizamos los procesos para que con un clic se armen tus carteles, listos para imprimir en tus hojas.</p>
+      </div>
+      <div class="grid">
+        <div class="tarjeta">
+          <div class="icono">%</div>
+          <h3>Programación masiva</h3>
+          <p>Cargamos tu listado y generamos de una vez todos los carteles de oferta y precio, en el formato que elijas.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="icono">$</div>
+          <h3>Archivos listos para imprimir</h3>
+          <p>Te entregamos todos los formatos en archivos listos para imprimir en tus hojas, con diseño uniforme en tu local o en todos tus locales.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="icono">↻</div>
+          <h3>Actualización de precios</h3>
+          <p>Cuando cambian los precios, regeneramos en un solo proceso todos los carteles afectados.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="muestras">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <div class="kicker">Formatos</div>
+        <h2>Así se ven nuestros carteles</h2>
+        <p class="subtitulo">Ejemplos ilustrativos de los formatos que preparamos. Los productos y precios son de ejemplo.</p>
+      </div>
+      <div class="muestras">
+        <div class="muestra">
+          <div class="cartel cartel-oferta">
+            <span class="etiqueta-oferta">OFERTA</span>
+            <div class="prod">Aceite vegetal 1 L</div>
+            <div class="antes">$3.290</div>
+            <div class="ahora">$2.490</div>
+          </div>
+          <span class="rotulo">Cartel de oferta</span>
+        </div>
+        <div class="muestra">
+          <div class="cartel cartel-precio">
+            <div class="prod">Leche entera 1 L</div>
+            <div class="monto">$1.190</div>
+          </div>
+          <span class="rotulo">Cartel de precio</span>
+        </div>
+        <div class="muestra">
+          <div class="cartel cartel-talker">
+            <div class="titulo">Nuevo precio</div>
+            <div class="monto">$990</div>
+          </div>
+          <span class="rotulo">Etiqueta de góndola</span>
+        </div>
+        <div class="muestra">
+          <div class="cartel cartel-vitrina">
+            <div class="gran">Súper<br>oferta</div>
+            <div class="porc">-25%</div>
+          </div>
+          <span class="rotulo">Cartel de vitrina</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="clientes" class="alt">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <div class="kicker">Para quién</div>
+        <h2>Soluciones para cada tipo de negocio</h2>
+        <p class="subtitulo">Desde un almacén de barrio hasta una cadena con varios locales.</p>
+      </div>
+      <div class="grid">
+        <div class="tarjeta">
+          <div class="icono">🏪</div>
+          <h3>Pymes y comercios locales</h3>
+          <p>Carteles de oferta y precios para almacenes, minimarkets y tiendas de barrio.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="icono">🛒</div>
+          <h3>Cadenas y supermercados</h3>
+          <p>Carteles en volumen, con formato uniforme para varios locales.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="icono">📣</div>
+          <h3>Empresas y eventos</h3>
+          <p>Carteles de precio y promoción para ferias, ventas especiales y campañas puntuales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="planes">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <div class="kicker">Planes</div>
+        <h2>Planes mensuales</h2>
+        <p class="subtitulo">Elige el plan que se ajusta a tu operación. Precios por usuario, con facturación mensual.</p>
+      </div>
+
+      <div class="planes">
+        <div class="plan">
+          <h3>Básico</h3>
+          <p class="descripcion">Para comercios que quieren dejar de hacer sus carteles a mano.</p>
+          <div class="precio">
+            <span class="desde">Desde</span>
+            <span class="monto">$1.000</span>
+            <span class="unidad"> / usuario / mes</span>
+          </div>
+          <ul>
+            <li>Carteles de oferta</li>
+            <li>Diseño base con tu logo</li>
+            <li>Soporte por correo</li>
+          </ul>
+          <a class="btn btn-contorno" href="#contacto">Empezar</a>
+        </div>
+
+        <div class="plan destacado">
+          <span class="etiqueta-popular">Más elegido</span>
+          <h3>Pro</h3>
+          <p class="descripcion">Para locales que cambian precios seguido y necesitan orden.</p>
+          <div class="precio">
+            <span class="desde">Precio promocional</span>
+            <span class="monto">$2.000</span>
+            <span class="unidad"> / usuario / mes</span>
+          </div>
+          <ul>
+            <li>Plantilla personalizada exclusiva</li>
+            <li>Carga de listado en Excel</li>
+            <li>Generación automática de carteles</li>
+            <li>Actualización de precios</li>
+            <li>Soporte prioritario</li>
+          </ul>
+          <button class="btn btn-primario" type="button" onclick="contratarPro()">Elegir Pro</button>
+        </div>
+
+        <div class="plan">
+          <h3>Empresa</h3>
+          <p class="descripcion">Para cadenas y varios locales con formato uniforme.</p>
+          <div class="precio">
+            <span class="desde">Desde</span>
+            <span class="monto">$[precio]</span>
+            <span class="unidad"> / usuario / mes</span>
+          </div>
+          <ul>
+            <li>Todo lo del plan Pro</li>
+            <li>Varios locales</li>
+            <li>Formato uniforme entre tiendas</li>
+            <li>Atención dedicada</li>
+          </ul>
+          <a class="btn btn-contorno" href="#contacto">Hablar con ventas</a>
+        </div>
+      </div>
+
+      <p class="nota-precios">Precios en pesos chilenos, sin IVA incluido. [Confirmar antes de publicar.]</p>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="contenedor">
+      <div class="encabezado-seccion">
+        <div class="kicker">Cómo trabajamos</div>
+        <h2>Tres pasos simples</h2>
+      </div>
+      <div class="grid">
+        <div class="tarjeta">
+          <div class="paso-num">1</div>
+          <h3>Eliges el formato</h3>
+          <p>Tú eliges el formato y nos envías tu listado en Excel.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="paso-num">2</div>
+          <h3>Programamos todo</h3>
+          <p>Generamos todos los carteles de una vez y te enviamos una propuesta para revisar antes de imprimir.</p>
+        </div>
+        <div class="tarjeta">
+          <div class="paso-num">3</div>
+          <h3>Tú imprimes en tus hojas</h3>
+          <p>Recibes los archivos listos y los imprimes en tus hojas para colocarlos en tus locales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contacto">
+    <div class="contenedor">
+      <div class="contacto-caja">
+        <div>
+          <h2>Hablemos de tu local</h2>
+          <p class="subtitulo">Escríbenos y te respondemos a la brevedad con una cotización.</p>
+        </div>
+        <div class="dato">
+          <small>Negocio</small>
+          <strong>[Nombre comercial]</strong>
+        </div>
+        <div class="dato">
+          <small>Teléfono / WhatsApp</small>
+          <strong>[+56 9 XXXX XXXX]</strong>
+        </div>
+        <div class="dato">
+          <small>Correo</small>
+          <strong>[contacto@micarteleria.cl]</strong>
+        </div>
+        <div class="dato">
+          <small>Ubicación</small>
+          <strong>[Ciudad, Región]</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Profesionalizamos tu negocio a tu medida</p>
+    <p>© 2026 micarteleria.cl · Todos los derechos reservados</p>
+  </footer>
+
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script>
+    /* Requiere un Client ID de Google Cloud (tipo "Aplicación web") con
+       https://micarteleria.cl en "Orígenes JavaScript autorizados".
+       Reemplaza TU_CLIENT_ID por ese valor. */
+    var API_URL = 'https://micarteleria-api.patricio-navarro-r.workers.dev';
+
+    function manejarCredencial(respuesta) {
+      var partes = respuesta.credential.split('.');
+      var base64 = partes[1].replace(/-/g, '+').replace(/_/g, '/');
+      var json = decodeURIComponent(atob(base64).split('').map(function (c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join(''));
+      var datos = JSON.parse(json);
+
+      sessionStorage.setItem('googleToken', respuesta.credential);
+      mostrarSaludo(datos.given_name || datos.name);
+
+      // Registra al cliente en la API. Si falla, el saludo igual queda visible.
+      fetch(API_URL + '/api/auth/google', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ credential: respuesta.credential })
+      }).catch(function () {});
+    }
+
+    function mostrarSaludo(nombre) {
+      var zona = document.getElementById('zona-login');
+      zona.textContent = '';
+      var saludo = document.createElement('span');
+      saludo.className = 'saludo';
+      saludo.textContent = 'Hola, ' + nombre;
+      zona.appendChild(saludo);
+    }
+
+    // Pide a la API una suscripción Pro y lleva al cliente al pago de Mercado Pago.
+    async function contratarPro() {
+      var token = sessionStorage.getItem('googleToken');
+      if (!token) {
+        alert('Ingresa con Google para contratar el plan Pro.');
+        return;
+      }
+      try {
+        var res = await fetch(API_URL + '/api/suscripciones', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + token
+          },
+          body: JSON.stringify({ plan: 'pro' })
+        });
+        var datos = await res.json();
+        if (!res.ok || !datos.init_point) {
+          alert('No pudimos iniciar el pago. Vuelve a ingresar con Google e intenta de nuevo.');
+          return;
+        }
+        window.location.href = datos.init_point;
+      } catch (e) {
+        alert('No pudimos conectar con el servidor. Intenta de nuevo.');
+      }
+    }
+  </script>
+</body>
+</html>
