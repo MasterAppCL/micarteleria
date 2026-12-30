@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Generador de carteles | micarteleria.cl</title>
+  <style>
+    /* Colores de los carteles: cada cliente los elige. Estos son solo valores por defecto neutros. */
+    :root { --azul:#0f2a4a; --naranjo:#c2410c; --gris:#4a5563; --fondo:#f5f7fb; --borde:#e2e7ef; --principal:#111827; --secundario:#374151; }
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:#1b1f24; background:var(--fondo); }
+    header { background:var(--azul); color:#fff; padding:.9rem 1.25rem; }
+    header a { color:#fff; font-weight:800; text-decoration:none; }
+    header span { color:#ffb38a; }
+    main { max-width:960px; margin:0 auto; padding:1.5rem 1.25rem; }
+    .caja { background:#fff; border:1px solid var(--borde); border-radius:14px; padding:1.5rem; margin-bottom:1.25rem; }
+    h1 { color:var(--azul); font-size:1.5rem; margin:0 0 .5rem; }
+    p.ayuda { color:var(--gris); font-size:.95rem; }
+    label { display:block; font-weight:700; margin:.75rem 0 .35rem; color:var(--azul); }
+    select, input[type=file] { width:100%; padding:.7rem; border:1px solid var(--borde); border-radius:8px; font-size:1rem; background:#fff; }
+    .btn { display:inline-block; margin-top:1rem; background:var(--naranjo); color:#fff; border:0; padding:.85rem 1.4rem; border-radius:8px; font-weight:700; font-size:1rem; cursor:pointer; text-decoration:none; }
+    .btn.sec { background:var(--azul); }
+    .error { background:#fde9e7; color:#8a1f11; border-radius:8px; padding:.75rem 1rem; margin-top:1rem; }
+    .oculto { display:none; }
+    /* Vista previa en pantalla */
+    .vista { background:#e8ecf3; padding:1rem; border-radius:12px; }
+
+    /* Formatos de impresión */
+    .hoja { background:#fff; width:210mm; min-height:297mm; margin:0 auto 1rem; padding:8mm; display:flex; flex-wrap:wrap; align-content:flex-start; gap:4mm; page-break-after:always; box-shadow:0 2px 10px rgba(0,0,0,.15); }
+    .hoja.unica { display:block; }
+
+    /* Oferta: 3 por fila */
+    .oferta { width:62mm; height:90mm; background:var(--principal); color:#fff; border-radius:4mm; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:4mm; }
+    .oferta .etq { background:#fff; color:var(--principal); font-weight:800; font-size:9pt; padding:1mm 3mm; border-radius:99mm; letter-spacing:1px; }
+    .oferta .prod { font-size:11pt; font-weight:600; margin:3mm 0 1mm; }
+    .oferta .antes { text-decoration:line-through; font-size:10pt; opacity:.9; }
+    .oferta .ahora { font-size:30pt; font-weight:800; line-height:1.1; }
+    .oferta .fechas { font-size:8pt; margin-top:2mm; opacity:.95; }
+
+    /* Acrílico A4: una hoja por producto */
+    .acrilico { width:100%; height:270mm; border:4mm solid var(--secundario); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:10mm; }
+    .acrilico .titulo { font-size:44pt; font-weight:800; color:var(--principal); letter-spacing:2px; }
+    .acrilico .prod { font-size:26pt; font-weight:700; color:var(--secundario); margin:8mm 0; }
+    .acrilico .antes { text-decoration:line-through; font-size:20pt; color:var(--gris); }
+    .acrilico .ahora { font-size:90pt; font-weight:800; color:var(--secundario); line-height:1.05; }
+    .acrilico .fechas { font-size:14pt; color:var(--gris); margin-top:6mm; }
+
+    /* Venta asistida: una hoja por producto */
+    .venta { width:100%; height:270mm; background:var(--principal); color:#fff; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:10mm; }
+    .venta .titulo { font-size:40pt; font-weight:800; letter-spacing:2px; color:#fff; }
+    .venta .prod { font-size:28pt; font-weight:600; margin:8mm 0; }
+    .venta .ahora { font-size:96pt; font-weight:800; line-height:1.05; }
+    .venta .fechas { font-size:14pt; margin-top:6mm; opacity:.9; }
+
+    @media print {
+      body { background:#fff; }
+      header, .caja, .no-imprimir { display:none !important; }
+      .vista { background:none; padding:0; }
+      .hoja { box-shadow:none; margin:0; }
+      @page { size: A4; margin: 0; }
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+</head>
+<body>
+  <header>
+    <a href="index.html">micarteleria<span>.cl</span></a>
+  </header>
+
+  <main>
+    <section class="caja" id="estado">
+      <h1>Generador de carteles</h1>
+      <p class="ayuda">Cargando tu cuenta...</p>
+    </section>
+
+    <section class="caja oculto no-imprimir" id="panel">
+      <h1>Sube tu listado</h1>
+      <p class="ayuda">Usa la plantilla con las columnas: <b>codigo, producto, precio_normal, precio_oferta, fecha_inicio, fecha_fin</b>. Las fechas pueden ir como dd/mm/aaaa.</p>
+
+      <label for="archivo">Archivo Excel o CSV</label>
+      <input type="file" id="archivo" accept=".xlsx,.xls,.csv">
+
+      <label for="formato">Formato de cartel</label>
+      <select id="formato">
+        <option value="oferta">Oferta (tarjetas para pegar, 3 por fila)</option>
+        <option value="acrilico">Acrílico A4 (una hoja por producto)</option>
+        <option value="venta">Venta asistida (una hoja por producto)</option>
+      </select>
+
+      <label for="color1">Color principal de tus carteles</label>
+      <input type="color" id="color1" value="#111827">
+
+      <label for="color2">Color secundario de tus carteles</label>
+      <input type="color" id="color2" value="#374151">
+
+      <button class="btn" id="generar" type="button">Generar carteles</button>
+      <button class="btn sec" id="descargarPlantilla" type="button">Descargar plantilla Excel</button>
+      <div class="error oculto" id="error"></div>
+    </section>
+
+    <section class="oculto" id="resultado">
+      <div class="caja no-imprimir">
+        <p class="ayuda" id="resumen"></p>
+        <button class="btn sec" id="imprimir" type="button">Imprimir o guardar como PDF</button>
+      </div>
+      <div class="vista" id="vista"></div>
+    </section>
+  </main>
+
+  <script>
+    var API_URL = 'https://micarteleria-api.patricio-navarro-r.workers.dev';
+
+    // Escapa texto antes de meterlo en el HTML del cartel.
+    function esc(valor) {
+      return String(valor == null ? '' : valor)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    // Clave normalizada para encontrar columnas sin importar mayúsculas, tildes ni espacios.
+    function claveNormal(k) {
+      return String(k == null ? '' : k).normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    function mostrarError(texto) {
+      var e = document.getElementById('error');
+      e.textContent = texto;
+      e.classList.remove('oculto');
+    }
+
+    function formatoPrecio(n) {
+      return '$' + Math.round(Number(n) || 0).toLocaleString('es-CL');
+    }
+
+    // Convierte fechas de Excel (número) o texto a dd/mm/aaaa.
+    function formatoFecha(valor) {
+      if (valor === '' || valor == null) return '';
+      if (typeof valor === 'number') {
+        var f = XLSX.SSF.parse_date_code(valor);
+        if (!f) return '';
+        return String(f.d).padStart(2, '0') + '/' + String(f.m).padStart(2, '0') + '/' + f.y;
+      }
+      return String(valor).trim();
+    }
+
+    // Revisa la cuenta: solo los clientes con plan Pro pueden generar carteles.
+    async function revisarCuenta() {
+      var estado = document.getElementById('estado');
+      var token = sessionStorage.getItem('googleToken');
+      if (!token) {
+        estado.innerHTML = '<h1>Generador de carteles</h1><p class="ayuda">Ingresa con Google en la <a href="index.html">página principal</a> para usar el generador.</p>';
+        return;
+      }
+      try {
+        var res = await fetch(API_URL + '/api/me', { headers: { Authorization: 'Bearer ' + token } });
+        if (!res.ok) throw new Error('sesion');
+        var datos = await res.json();
+        if (datos.usuario.plan !== 'pro') {
+          estado.innerHTML = '<h1>Generador de carteles</h1><p class="ayuda">Este generador es parte del plan Pro. <a href="index.html#planes">Ver planes</a>.</p>';
+          return;
+        }
+        estado.classList.add('oculto');
+        document.getElementById('panel').classList.remove('oculto');
+      } catch (e) {
+        estado.innerHTML = '<h1>Generador de carteles</h1><p class="ayuda">Tu sesión venció. Vuelve a <a href="index.html">ingresar con Google</a>.</p>';
+      }
+    }
+
+    // Lee el archivo y devuelve las filas con claves normalizadas.
+    function leerArchivo(archivo) {
+      return new Promise(function (resolver, rechazar) {
+        var lector = new FileReader();
+        lector.onload = function (ev) {
+          try {
+            var libro = XLSX.read(new Uint8Array(ev.target.result), { type: 'array', cellDates: false });
+            var hoja = libro.Sheets[libro.SheetNames[0]];
+            var filas = XLSX.utils.sheet_to_json(hoja, { defval: '' });
+            resolver(filas.map(function (fila) {
+              var limpia = {};
+              Object.keys(fila).forEach(function (k) { limpia[claveNormal(k)] = fila[k]; });
+              return limpia;
+            }));
+          } catch (e) { rechazar(e); }
+        };
+        lector.onerror = rechazar;
+        lector.readAsArrayBuffer(archivo);
+      });
+    }
+
+    // Convierte cada fila en un producto válido. Descarta las que no tienen precio de oferta.
+    function productosDe(filas) {
+      return filas.map(function (f) {
+        return {
+          codigo: String(f.codigo || '').trim(),
+          producto: String(f.producto || '').trim(),
+          normal: Number(f.precionormal) || 0,
+          oferta: Number(f.preciooferta) || 0,
+          inicio: formatoFecha(f.fechainicio),
+          fin: formatoFecha(f.fechafin)
+        };
+      }).filter(function (p) { return p.producto && p.oferta > 0; });
+    }
+
+    function htmlOferta(p) {
+      return '<div class="oferta">' +
+        '<span class="etq">OFERTA</span>' +
+        '<div class="prod">' + esc(p.producto) + '</div>' +
+        (p.normal ? '<div class="antes">' + formatoPrecio(p.normal) + '</div>' : '') +
+        '<div class="ahora">' + formatoPrecio(p.oferta) + '</div>' +
+        (p.fin ? '<div class="fechas">Hasta el ' + esc(p.fin) + '</div>' : '') +
+        '</div>';
+    }
+
+    function htmlAcrilico(p) {
+      return '<div class="hoja unica"><div class="acrilico">' +
+        '<div class="titulo">OFERTA</div>' +
+        '<div class="prod">' + esc(p.producto) + '</div>' +
+        (p.normal ? '<div class="antes">Antes ' + formatoPrecio(p.normal) + '</div>' : '') +
+        '<div class="ahora">' + formatoPrecio(p.oferta) + '</div>' +
+        (p.fin ? '<div class="fechas">Válido hasta el ' + esc(p.fin) + '</div>' : '') +
+        '</div></div>';
+    }
+
+    function htmlVenta(p) {
+      return '<div class="hoja unica"><div class="venta">' +
+        '<div class="titulo">VENTA ASISTIDA</div>' +
+        '<div class="prod">' + esc(p.producto) + '</div>' +
+        '<div class="ahora">' + formatoPrecio(p.oferta) + '</div>' +
+        (p.fin ? '<div class="fechas">Hasta el ' + esc(p.fin) + '</div>' : '') +
+        '</div></div>';
+    }
+
+    // Arma las hojas de impresión según el formato elegido.
+    function generarHtml(productos, formato) {
+      if (formato === 'acrilico') return productos.map(htmlAcrilico).join('');
+      if (formato === 'venta') return productos.map(htmlVenta).join('');
+
+      // Oferta: 9 tarjetas por hoja A4.
+      var paginas = [];
+      for (var i = 0; i < productos.length; i += 9) {
+        paginas.push('<div class="hoja">' + productos.slice(i, i + 9).map(htmlOferta).join('') + '</div>');
+      }
+      return paginas.join('');
+    }
+
+    // Descarga una plantilla vacía con las columnas correctas.
+    document.getElementById('descargarPlantilla').addEventListener('click', function () {
+      var hoja = XLSX.utils.aoa_to_sheet([
+        ['codigo', 'producto', 'precio_normal', 'precio_oferta', 'fecha_inicio', 'fecha_fin']
+      ]);
+      hoja['!cols'] = [{ wch: 12 }, { wch: 32 }, { wch: 14 }, { wch: 14 }, { wch: 14 }, { wch: 14 }];
+      var libro = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(libro, hoja, 'Listado');
+      XLSX.writeFile(libro, 'plantilla_listado_carteles.xlsx');
+    });
+
+    document.getElementById('generar').addEventListener('click', async function () {
+      document.getElementById('error').classList.add('oculto');
+      // Aplica los colores que eligió el cliente a todos los carteles.
+      document.documentElement.style.setProperty('--principal', document.getElementById('color1').value);
+      document.documentElement.style.setProperty('--secundario', document.getElementById('color2').value);
+      var archivo = document.getElementById('archivo').files[0];
+      if (!archivo) { mostrarError('Primero elige un archivo Excel o CSV.'); return; }
+
+      try {
+        var filas = await leerArchivo(archivo);
+        if (!filas.length) { mostrarError('El archivo no tiene filas.'); return; }
+        var productos = productosDe(filas);
+        if (!productos.length) {
+          mostrarError('No encontré productos con precio_oferta. Revisa que las columnas tengan los nombres de la plantilla.');
+          return;
+        }
+        var formato = document.getElementById('formato').value;
+        document.getElementById('vista').innerHTML = generarHtml(productos, formato);
+        document.getElementById('resumen').textContent = productos.length + ' productos listos para imprimir.';
+        document.getElementById('resultado').classList.remove('oculto');
+        document.getElementById('resultado').scrollIntoView({ behavior: 'smooth' });
+      } catch (e) {
+        mostrarError('No pude leer el archivo. Revisa que sea Excel o CSV.');
+      }
+    });
+
+    document.getElementById('imprimir').addEventListener('click', function () { window.print(); });
+
+    revisarCuenta();
+  </script>
+</body>
+</html>
