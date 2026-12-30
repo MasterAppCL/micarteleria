@@ -218,6 +218,16 @@
     .precio .desde { color: var(--gris); font-size: .9rem; display: block; }
     .precio .monto { font-size: 2.3rem; font-weight: 800; color: var(--azul); letter-spacing: -1px; }
     .precio .unidad { color: var(--gris); font-size: .95rem; }
+    .precio .prueba {
+      display: inline-block;
+      background: var(--naranjo-claro);
+      color: var(--naranjo);
+      font-weight: 700;
+      font-size: .85rem;
+      padding: .3rem .75rem;
+      border-radius: 999px;
+      margin-top: .6rem;
+    }
     .plan ul { list-style: none; margin-bottom: 1.75rem; flex-grow: 1; }
     .plan li {
       padding: .45rem 0 .45rem 1.6rem;
@@ -490,9 +500,9 @@
       <div class="planes">
         <div class="plan">
           <h3>Básico</h3>
-          <p class="descripcion">Para comercios que quieren dejar de hacer sus carteles a mano.</p>
+          <p class="descripcion">Básico para pequeños almacenes o emprendimientos.</p>
           <div class="precio">
-            <span class="desde">Desde</span>
+            <span class="desde">Precio normal <s>$5.000</s></span>
             <span class="monto">$1.000</span>
             <span class="unidad"> / usuario / mes</span>
           </div>
@@ -509,9 +519,10 @@
           <h3>Pro</h3>
           <p class="descripcion">Para locales que cambian precios seguido y necesitan orden.</p>
           <div class="precio">
-            <span class="desde">Precio promocional</span>
+            <span class="desde">Precio normal <s>$10.000</s></span>
             <span class="monto">$2.000</span>
             <span class="unidad"> / usuario / mes</span>
+            <br><span class="prueba">30 días gratis para probarlo</span>
           </div>
           <ul>
             <li>Plantilla personalizada exclusiva</li>
@@ -520,15 +531,15 @@
             <li>Actualización de precios</li>
             <li>Soporte prioritario</li>
           </ul>
-          <button class="btn btn-primario" type="button" onclick="contratarPro()">Elegir Pro</button>
+          <button class="btn btn-primario" type="button" onclick="contratarPro()">Probar 30 días gratis</button>
         </div>
 
         <div class="plan">
           <h3>Empresa</h3>
           <p class="descripcion">Para cadenas y varios locales con formato uniforme.</p>
           <div class="precio">
-            <span class="desde">Desde</span>
-            <span class="monto">$[precio]</span>
+            <span class="desde">Precio normal <s>$24.000</s></span>
+            <span class="monto">$12.000</span>
             <span class="unidad"> / usuario / mes</span>
           </div>
           <ul>
