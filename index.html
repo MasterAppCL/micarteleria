@@ -632,12 +632,19 @@
       sessionStorage.setItem('googleToken', respuesta.credential);
       mostrarSaludo(datos.given_name || datos.name);
 
-      // Registra al cliente en la API. Si falla, el saludo igual queda visible.
+      // Registra al cliente en la API. Si tiene plan Pro, lo llevamos al generador de carteles.
       fetch(API_URL + '/api/auth/google', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ credential: respuesta.credential })
-      }).catch(function () {});
+      })
+        .then(function (res) { return res.json(); })
+        .then(function (datos) {
+          if (datos.usuario && datos.usuario.plan === 'pro') {
+            window.location.href = 'generador.html';
+          }
+        })
+        .catch(function () {});
     }
 
     function mostrarSaludo(nombre) {
